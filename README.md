@@ -17,7 +17,14 @@
 
 ### Install
 
-**From GitHub source (prebuilt `lib/` is committed, so no build permission is needed):**
+**From GitHub (recommended):** the git install runs the package's `prepare` script (`tsdown`) to build `lib/` on your machine, so approve the build once when pnpm asks, or pre-allow it in the profile's `pnpm-workspace.yaml`:
+
+```yaml
+allowBuilds:
+  dsh-profile-tree: true
+```
+
+Then:
 
 ```sh
 dsh plugin --profile <name> add github:ice-ai-lab/dsh-profile-tree#<commit-sha>
@@ -35,7 +42,7 @@ dsh plugin --profile <name> add github:ice-ai-lab/dsh-profile-tree
 dsh plugin --profile <name> add /path/to/dsh-profile-tree
 ```
 
-Then start `dsh web` (or the Desktop app) and open the right Sidebar's new-tab menu → **Profile tree**. Works on Web and Desktop; requires DSH `>=0.2.3-alpha.3`.
+Then start `dsh web` (or the Desktop app) and open the right Sidebar's new-tab menu → **Profile tree**. Works on Web and Desktop; requires DSH `>=0.2.2-rc.5`.
 
 ### Configuration
 
@@ -62,12 +69,13 @@ The Host exposes `ctx.profileTree` (`catalog()` / `snapshot(name)`) and answers 
 
 ```sh
 pnpm install
-pnpm run build     # emits lib/index.js (Host ESM) + lib/client.js (browser bundle)
-pnpm run watch     # rebuild on change (set DSH_PROFILE_TREE_WATCH=1)
-pnpm exec tsc --noEmit -p tsconfig.json
+pnpm run build      # emits lib/index.js (Host ESM) + lib/client.js (browser bundle)
+pnpm run watch      # rebuild on change (set DSH_PROFILE_TREE_WATCH=1)
+pnpm test           # vitest: snapshot (node) + sidebar tab (jsdom)
+pnpm run typecheck  # tsc --noEmit over host and client projects
 ```
 
-`lib/` is committed so GitHub-source installs work without a build step; after changing `src/`, run `pnpm run build` and commit the output.
+`lib/` is not tracked in git; installs build it through the `prepare` script (`tsdown`) at `pnpm install` time.
 
 ## License
 
@@ -90,7 +98,14 @@ MIT — see [LICENSE](LICENSE).
 
 ### 安装
 
-**从 GitHub 源码安装（仓库内已提交预构建 `lib/`，无需构建放行）：**
+**从 GitHub 安装（推荐）：** git 安装会在本机执行包的 `prepare` 脚本（`tsdown`）现场构建 `lib/`，pnpm 询问构建放行时允许一次，或在 profile 的 `pnpm-workspace.yaml` 中预先放行：
+
+```yaml
+allowBuilds:
+  dsh-profile-tree: true
+```
+
+然后：
 
 ```sh
 dsh plugin --profile <name> add github:ice-ai-lab/dsh-profile-tree#<commit-sha>
@@ -108,7 +123,7 @@ dsh plugin --profile <name> add github:ice-ai-lab/dsh-profile-tree
 dsh plugin --profile <name> add /path/to/dsh-profile-tree
 ```
 
-然后启动 `dsh web`（或桌面版），打开右侧边栏的新建页签菜单 → **Profile tree**。Web 与 Desktop 均可用；要求 DSH `>=0.2.3-alpha.3`。
+然后启动 `dsh web`（或桌面版），打开右侧边栏的新建页签菜单 → **Profile tree**。Web 与 Desktop 均可用；要求 DSH `>=0.2.2-rc.5`。
 
 ### 配置
 
@@ -135,12 +150,13 @@ Host 侧提供 `ctx.profileTree`（`catalog()` / `snapshot(name)`）并应答经
 
 ```sh
 pnpm install
-pnpm run build     # 产出 lib/index.js（Host ESM）+ lib/client.js（浏览器 bundle）
-pnpm run watch     # 监听重建（设 DSH_PROFILE_TREE_WATCH=1）
-pnpm exec tsc --noEmit -p tsconfig.json
+pnpm run build      # 产出 lib/index.js（Host ESM）+ lib/client.js（浏览器 bundle）
+pnpm run watch      # 监听重建（设 DSH_PROFILE_TREE_WATCH=1）
+pnpm test           # vitest：快照（node）+ 侧边栏页签（jsdom）
+pnpm run typecheck  # host 与 client 两个 tsconfig 的 tsc --noEmit
 ```
 
-`lib/` 已提交，因此从 GitHub 源码安装无需构建；修改 `src/` 后请运行 `pnpm run build` 并一并提交产物。
+`lib/` 不进 git；安装时由 `prepare` 脚本（`tsdown`）在 `pnpm install` 阶段现场构建。
 
 ## 许可
 

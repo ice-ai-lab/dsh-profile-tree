@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "rootDir": "src",
+    "noEmit": true
+  },
+  "include": [
+    "src/client",
+    "src/shared",
+    "src/css-modules.d.ts"
+  ]
+}

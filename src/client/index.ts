@@ -90,10 +90,9 @@ export function apply(ctx: Context): void {
     }
   }
 
-  ctx.effect(() => {
-    ctx.locale.register(NS, dictionaries)
-    return () => {}
-  }, 'profile-tree: dictionaries')
+  // register() returns the disposer; returning it from the effect body lets
+  // the fiber remove the namespace when the plugin unloads.
+  ctx.effect(() => ctx.locale.register(NS, dictionaries), 'profile-tree: dictionaries')
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id: TAB_ID,
     kind: TAB_KIND,

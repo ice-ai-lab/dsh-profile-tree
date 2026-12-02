@@ -162,9 +162,17 @@ export function projectNode(
     : fiber === undefined
       ? 'no-fiber'
       : wireState(fiber.state)
-  const inject = typeof entry.options.inject === 'object' && entry.options.inject !== null && !isJsExpr(entry.options.inject)
-    ? entry.options.inject as Readonly<Record<string, unknown>>
-    : {}
+  // Cordis `Inject` is either a service-name array or a name → intercept-config
+  // record; normalize the array form so edges never read a numeric index.
+  const rawInject = entry.options.inject
+  const inject: Readonly<Record<string, unknown>> =
+    rawInject === null || rawInject === undefined || isJsExpr(rawInject)
+      ? {}
+      : Array.isArray(rawInject)
+        ? Object.fromEntries(rawInject.filter(key => typeof key === 'string').map(key => [key, true]))
+        : typeof rawInject === 'object'
+          ? rawInject as Readonly<Record<string, unknown>>
+          : {}
   const provides = fiber === undefined || disabled ? [] : provisionsOf(fiber)
   const group = entry.options.group === true
   const declaredInject: Readonly<Record<string, unknown>> = inject
