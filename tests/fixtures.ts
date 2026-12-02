@@ -58,7 +58,7 @@ export function catalogOf(): ProfileTreeCatalog {
             disabled: false,
             disabledSource: 'none',
             state: 'failed',
-            inject: { tools: { dynamic: false, value: true } },
+            inject: { tools: { dynamic: false } },
             provides: [],
             dependsOn: [{ service: 'tools', status: 'satisfied', provider: 'tools' }],
             error: 'invalid config: missing api key',

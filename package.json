@@ -64,6 +64,7 @@
       "inject": [
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-session",
         "@deepseek-ai/dsh-client-ui-sidebar-right"
@@ -114,6 +115,8 @@
     "@deepseek-ai/dsh-client-ui-primitives": "0.2.0-rc.2",
     "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.3",
     "@deepseek-ai/dsh-client-ui-session": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-layout": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.3-alpha.3",
     "@deepseek-ai/dsh-client-ui-sidebar-right": "0.2.3-alpha.3",
     "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.3",
     "@deepseek-ai/dsh-error": "0.2.3-alpha.3",

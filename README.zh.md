@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-在右侧边栏打开 **Profile 插件树** 页面，即可将 Harness home 下的每个 profile 目录查看为一棵可折叠的树。当前会话所在的 profile 显示真实的 Loader 条目及 fiber 状态、提供的服务和依赖等待关系；其余 profile 显示其清单与补丁层静态组合出的树。点击任意条目可查看其配置摘要、inject 声明、提供的服务以及 fiber 错误。页面只读：从不执行 `!!js` 表达式，也不写入任何 profile 文件。
+在左侧边栏（紧邻 dsh-context 的「上下文洞察」）打开 **Profile 插件树** 面板，即可在主区域一次看到本机每个 profile 的可视化插件树：缩进节点梯 + SVG 贝塞尔连线的父子层级、状态圆点、模块名、提供服务徽标与依赖等待边；当前会话所在的 profile 显示真实的 Loader 条目及 fiber 状态，其余 profile 显示其清单与补丁层静态组合出的树。原有的右侧边栏紧凑页签视图仍然保留。点击任意条目可查看其配置摘要、inject 声明、提供的服务以及 fiber 错误。页面只读：从不执行 `!!js` 表达式，也不写入任何 profile 文件。
 
 ![Profile 插件树侧栏页面](docs/preview.svg)
 
@@ -40,10 +40,11 @@ dsh plugin --profile web remove @deepseek-ai/dsh-profile-tree
 
 ### 你能得到什么
 
-- **Profile 插件树页面** —— 右侧边栏页签，列出每个可读取的 profile 目录，当前服务的 profile 标记为 *实时*，其余标记为 *静态*。
-- **树节点** —— 每个组合条目一个节点，包含 id、模块、包版本、运行状态、提供的服务、`inject` 徽标，以及运行时已知时指明满足方条目的等待边。
-- **过滤** —— 全部、仅活跃、仅禁用、仅失败；后代命中时其祖先保持可见。
-- **条目详情** —— 配置字段预览，`!!js` 值带「动态求值」标记；inject 声明、提供的服务，以及失败条目的首条 fiber 错误。
+- **Profile 插件树主面板** —— 左侧边栏面板入口（与「上下文洞察」并排）打开的主区域页面：每个本地 profile 一张卡片，全部同时展示为可视化树 —— 缩进节点梯、父子之间的 SVG 贝塞尔连线、状态圆点、模块名、提供服务徽标、依赖等待边。
+- **右侧边栏页签** —— 原紧凑视图：列出每个可读取的 profile 目录，当前服务的 profile 标记为 *实时*，其余标记为 *静态*。
+- **树节点** —— 每个组合条目一个节点：id、模块、包版本、运行状态（活跃 / 等待 / 失败 / 禁用 / 未运行 / 未知）、提供的服务、`inject` 徽标，以及运行时已知时指明满足方条目的「等待」边。
+- **过滤** —— 全部 / 仅活跃 / 仅禁用 / 仅失败；后代命中时其祖先保持可见。
+- **条目详情** —— 配置字段预览（`!!js` 值带「动态求值」标记）、inject 声明、提供的服务，以及失败条目的首条 fiber 错误。
 
 ### 配置
 
@@ -63,7 +64,7 @@ dsh plugin --profile web remove @deepseek-ai/dsh-profile-tree
 
 两个采集器产出同一种线上数据形态。实时采集器遍历 `ctx.loader`（`EntryTree`/`EntryGroup`/`Entry`）以及每个条目的 `outerFiber`/`fiber`，读取状态、`_error`、`provisions` 与 `inject`；第二趟遍历收集「服务 → 提供方条目」映射，使依赖边能指明满足方。静态组合器在其余每个 profile 已解析的层上复用 `composeEntries` 与 `applyEntryPatches`（来自 `@deepseek-ai/dsh-app-boot` 与 `@deepseek-ai/cordis-plugin-include`），得到的树与该 profile 实际启动时挂载的内容一致，仅缺少运行时事实。`!!js` 节点以标记形式保留，绝不会被求值。
 
-Host 侧提供 `ctx.profileTree`（`catalog()` / `snapshot(name)`）并应答经认证的 `/profile-tree` RPC 通道；Client 侧先用共享 Zod schema 校验每个响应再渲染。源码导览：[`src/host/live.ts`](src/host/live.ts)（实时投影）、[`src/host/static.ts`](src/host/static.ts)（静态组合）、[`src/shared/snapshot.ts`](src/shared/snapshot.ts)（线上类型）、[`src/client/Panel.tsx`](src/client/Panel.tsx)（页签主体）。
+Host 侧提供 `ctx.profileTree`（`catalog()` / `snapshot(name)`）并应答经认证的 `/profile-tree` RPC 通道；Client 侧先用共享 Zod schema 校验每个响应再渲染。浏览器半边在同一份 catalog 上注册两个视图：左侧边栏面板入口（`sidebar.panellist`，order 21 —— 紧邻 dsh-context 的入口），其 `main` slot 页面把每个 profile 画成可视化树（纯几何布局在 `tree-geometry.ts`，SVG 贝塞尔连线 + 状态圆点），以及原有的右侧边栏页签。源码导览：[`src/host/live.ts`](src/host/live.ts)（实时投影）、[`src/host/static.ts`](src/host/static.ts)（静态组合）、[`src/shared/snapshot.ts`](src/shared/snapshot.ts)（线上类型）、[`src/client/Page.tsx`](src/client/Page.tsx)（主面板可视化树页面）、[`src/client/Panel.tsx`](src/client/Panel.tsx)（右侧栏页签主体）。
 
 </details>
 

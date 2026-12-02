@@ -1,0 +1,317 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+  font-size: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dsw-alias-label-primary);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.error,
+.empty,
+.skipped {
+  color: var(--dsw-alias-label-secondary);
+  margin: 0;
+}
+
+.error {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+/* The four profile cards flow as a responsive grid; each card is scroll-free
+   and the inner tree viewport scrolls horizontally on narrow columns. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.card {
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-1);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.card[data-live] {
+  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, var(--dsw-alias-border-l2));
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.cardTitleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  min-width: 0;
+}
+
+.cardTitleRow:hover .cardTitle {
+  color: var(--dsw-alias-brand-primary);
+}
+
+.cardChevron {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 10px;
+  flex: none;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cardGlyph {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--dsw-alias-brand-primary);
+  display: inline-block;
+  flex: none;
+}
+
+.cardGlyph[data-kind='static'] {
+  opacity: 0.55;
+}
+
+.cardMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.cardCount {
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+
+.cardError {
+  margin: 0;
+  padding: 6px 10px 0;
+  color: var(--dsw-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}
+
+.cardBody {
+  padding: 6px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardBundles {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+
+/* Tree viewport: rows stack in an <ol>; the SVG connector layer sits
+   absolutely underneath and scrolls with them horizontally. */
+.treeViewport {
+  position: relative;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.linkLayer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.link {
+  fill: none;
+  stroke: var(--dsw-alias-border-l2);
+  stroke-width: 1.2;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.node {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 8px;
+  min-height: 22px;
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+  max-width: 640px;
+  position: relative;
+}
+
+.node:hover {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);
+}
+
+.node[data-selected] {
+  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 40%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);
+}
+
+.node[data-state='failed'] {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.node[data-state='disabled'] {
+  color: var(--dsw-alias-label-tertiary);
+  text-decoration: line-through;
+}
+
+.nodeId {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.nodeModule {
+  color: var(--dsw-alias-label-secondary);
+  font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace);
+  overflow-wrap: anywhere;
+}
+
+.nodeVersion {
+  color: var(--dsw-alias-label-tertiary);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+
+.depEdge {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.detail {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-1);
+  padding: 8px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.detailBody {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detailBody dt {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10px;
+}
+
+.detailBody dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.configField {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.configPreview {
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.configOmitted {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.errorText {
+  color: var(--dsw-alias-state-error-primary);
+  white-space: pre-wrap;
+}

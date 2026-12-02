@@ -9,7 +9,8 @@
 
 ### Features
 
-- **Profile tree page** — a right-Sidebar tab listing every readable profile directory under the Harness home; the serving profile is marked *Live*, the others *Static*.
+- **Sidebar panel + main page** — a left-sidebar entry (right beside dsh-context's *Context insight*) opens the **Profile plugin trees** page in the main column: every local profile rendered at once as visualized trees — indented node ladders with SVG connector links between parents and children, state dots, module names, provides badges, and dependency edges.
+- **Right-sidebar tab** — the original compact view: one tab listing every readable profile directory under the Harness home; the serving profile is marked *Live*, the others *Static*.
 - **Tree nodes** — one node per composed entry with id, module, package version, runtime state (active / pending / failed / disabled / not running / unknown), provided services, `inject` badges, and *waits for* edges that name the satisfying entry when the runtime knows it.
 - **Filters** — all / active only / disabled only / failed only; an ancestor whose descendant matches stays visible.
 - **Entry details** — config field previews with a *dynamically evaluated* tag on `!!js` values, the inject declaration, provides, and the first fiber error of a failed entry.
@@ -42,7 +43,7 @@ dsh plugin --profile <name> add github:ice-ai-lab/dsh-profile-tree
 dsh plugin --profile <name> add /path/to/dsh-profile-tree
 ```
 
-Then start `dsh web` (or the Desktop app) and open the right Sidebar's new-tab menu → **Profile tree**. Works on Web and Desktop; requires DSH `>=0.2.2-rc.5`.
+Then start `dsh web` (or the Desktop app) and find the **Profile tree** entry in the left sidebar (beside *Context insight*), or open the right Sidebar's new-tab menu → **Profile tree**. Works on Web and Desktop; requires DSH `>=0.2.2-rc.5`.
 
 ### Configuration
 
@@ -56,7 +57,7 @@ Set it in the profile's `cordis.patch.yml` row `profile-tree` (a patch replaces 
 
 Two collectors produce one wire shape. The live collector walks the running Loader (`EntryTree` / `EntryGroup` / `Entry`) and each entry's fiber to read state, error, provisions, and inject; a second pass collects the service → providing-entry map so dependency edges can name their provider. The static composer reuses `composeEntries` / `applyEntryPatches` over the already-parsed layers of each other profile, so the tree matches what a boot of that profile would mount, minus every runtime fact. `!!js` nodes survive as markers, never as evaluated values.
 
-The Host exposes `ctx.profileTree` (`catalog()` / `snapshot(name)`) and answers the authenticated `/profile-tree` RPC channel; the Client validates every response against a shared Zod schema before rendering.
+The Host exposes `ctx.profileTree` (`catalog()` / `snapshot(name)`) and answers the authenticated `/profile-tree` RPC channel; the Client validates every response against a shared Zod schema before rendering. The browser half registers two views over the same catalog: a left-sidebar panel entry (`sidebar.panellist`, order 21 — directly beside dsh-context's entry) whose `main`-slot page draws each profile as a visualized tree (pure layout geometry in `tree-geometry.ts`, SVG bezier connectors, state dots), plus the original right-sidebar tab.
 
 ### Known limitations
 
