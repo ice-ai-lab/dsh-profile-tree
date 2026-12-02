@@ -3,7 +3,7 @@
 [English](#english) · [中文说明](#中文说明)
 
 <a id="english"></a>
-**A DeepSeek Harness plugin that visualizes every local profile's plugin tree in the right sidebar.** The profile serving the current session shows its real Loader entries with live fiber states; every other profile shows the tree its manifest and patch layers compose, statically. Read-only: it never evaluates a `!!js` expression and never writes a profile file.
+**A community plugin for DeepSeek Harness (independent, not affiliated with or endorsed by DeepSeek or the official Harness project) that visualizes every local profile's plugin tree in the right sidebar.** The profile serving the current session shows its real Loader entries with live fiber states; every other profile shows the tree its manifest and patch layers compose, statically. Read-only: it never evaluates a `!!js` expression and never writes a profile file.
 
 ## English
 
@@ -78,7 +78,7 @@ MIT — see [LICENSE](LICENSE).
 <a id="中文说明"></a>
 ## 中文说明
 
-**DeepSeek Harness 插件：在右侧边栏可视化本机所有 profile 的插件树。** 当前会话所在的 profile 展示真实 Loader 条目与实时 fiber 状态；其余 profile 展示其清单与补丁层静态组合出的树。纯只读：从不执行 `!!js` 表达式，也不写入任何 profile 文件。
+**DeepSeek Harness 社区插件（独立项目，与 DeepSeek 官方及 Harness 官方项目无隶属或背书关系）：在右侧边栏可视化本机所有 profile 的插件树。** 当前会话所在的 profile 展示真实 Loader 条目与实时 fiber 状态；其余 profile 展示其清单与补丁层静态组合出的树。纯只读：从不执行 `!!js` 表达式，也不写入任何 profile 文件。
 
 ### 功能
 

@@ -3,7 +3,7 @@
  * service, answer the Client's RPC channel, and re-read profiles on demand.
  * The plugin is strictly read-only: it never writes a profile file and never
  * evaluates a `!!js` expression.
- * @module @deepseek-ai/dsh-profile-tree
+ * @module dsh-profile-tree
  */
 
 import { existsSync, readFileSync } from 'node:fs'

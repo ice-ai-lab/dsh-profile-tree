@@ -1,7 +1,7 @@
 {
   "name": "dsh-profile-tree",
   "version": "0.1.0",
-  "description": "DeepSeek Harness plugin: visualize every local profile's plugin tree in the right sidebar — live Loader fibers for the running profile, statically composed layers for the others",
+  "description": "Community plugin for DeepSeek Harness (unaffiliated with DeepSeek official): visualize every local profile's plugin tree in the right sidebar — live Loader fibers for the running profile, statically composed layers for the others",
   "icon": "./icon.svg",
   "author": "ice-ai-lab",
   "license": "MIT",

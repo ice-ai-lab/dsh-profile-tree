@@ -2,7 +2,7 @@
  * Static composer: rebuild another profile's entry tree from its manifest and
  * patch files without executing anything. `!!js` nodes stay marked as
  * dynamically evaluated; no expression ever runs.
- * @module @deepseek-ai/dsh-profile-tree/host/static
+ * @module dsh-profile-tree/host/static
  */
 
 import { existsSync, readdirSync } from 'node:fs'

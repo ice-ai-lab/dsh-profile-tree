@@ -3,7 +3,7 @@
  * names, and the Zod schemas that validate both sides of the boundary. The
  * Host parses every request payload and shapes every response through these
  * schemas; the Client validates the response the same way.
- * @module @deepseek-ai/dsh-profile-tree/shared/protocol
+ * @module dsh-profile-tree/shared/protocol
  */
 
 import { z } from 'zod'

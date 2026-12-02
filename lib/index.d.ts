@@ -3,7 +3,7 @@
  * service, answer the Client's RPC channel, and re-read profiles on demand.
  * The plugin is strictly read-only: it never writes a profile file and never
  * evaluates a `!!js` expression.
- * @module @deepseek-ai/dsh-profile-tree
+ * @module dsh-profile-tree
  */
 import "@deepseek-ai/cordis-plugin-loader";
 import { PatchOptions } from "@deepseek-ai/cordis-plugin-include";
@@ -14,7 +14,7 @@ import "zod";
  * Wire snapshot of one profile's plugin tree, shared by the Host collector and
  * the Client tree view. Values are JSON-shaped and validated at the RPC
  * boundary; neither face derives live Cordis objects from them.
- * @module @deepseek-ai/dsh-profile-tree/shared/snapshot
+ * @module dsh-profile-tree/shared/snapshot
  */
 /**
  * Lifecycle state of one entry's fiber, following `FiberState` plus the two

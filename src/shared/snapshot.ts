@@ -2,7 +2,7 @@
  * Wire snapshot of one profile's plugin tree, shared by the Host collector and
  * the Client tree view. Values are JSON-shaped and validated at the RPC
  * boundary; neither face derives live Cordis objects from them.
- * @module @deepseek-ai/dsh-profile-tree/shared/snapshot
+ * @module dsh-profile-tree/shared/snapshot
  */
 
 /**

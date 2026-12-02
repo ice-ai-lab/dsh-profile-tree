@@ -1,7 +1,7 @@
 /**
  * Browser half of the profile tree plugin: register the right-sidebar tab
  * type, its body, and the catalog loader that talks to the Host service.
- * @module @deepseek-ai/dsh-profile-tree/client
+ * @module dsh-profile-tree/client
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -35,7 +35,7 @@ import type { ProfileTreeCatalog } from '../shared/snapshot.ts'
 export const inject = ['slots', 'locale', 'connection', 'sidebarRight', 'sidebarRightTabs'] as const
 
 /** This package's tab-type identity, unique across every registration. */
-export const TAB_ID = '@deepseek-ai/dsh-profile-tree'
+export const TAB_ID = 'dsh-profile-tree'
 /** The tab kind, also the `openTab` name. */
 export const TAB_KIND = 'profile-tree'
 /** Reserved hooks-compartment name the renderer binds to `useCatalog`. */

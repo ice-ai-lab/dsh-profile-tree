@@ -1,3 +1,6 @@
+# Community bundle patch layer (unaffiliated with DeepSeek official): the row
+# loads this package's main entry as the Host half; the `dsh.client`
+# declaration makes the web app load ./lib/client.js as the browser half.
 - insert:
     - id: profile-tree
-      name: '@deepseek-ai/dsh-profile-tree'
+      name: 'dsh-profile-tree'

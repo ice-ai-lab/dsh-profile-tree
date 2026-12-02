@@ -2,7 +2,7 @@
  * Live collector: project the running Loader's entry tree and fiber states
  * into a {@link ProfileTreeSnapshot}. The collector reads only; it never
  * evaluates `!!js` expressions itself and never disposes anything.
- * @module @deepseek-ai/dsh-profile-tree/host/live
+ * @module dsh-profile-tree/host/live
  */
 
 import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
