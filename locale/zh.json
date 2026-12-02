@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Profile 插件树",
+    "description": "查看本机每个 profile 的插件树。运行中的 profile 显示实时 fiber 状态，其余 profile 显示静态组合结果。"
+  }
+}

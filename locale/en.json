@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Profile tree",
+    "description": "Inspect the plugin tree of every local profile. The running profile shows live fiber states; other profiles show their statically composed layers."
+  }
+}

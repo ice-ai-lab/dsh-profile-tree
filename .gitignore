@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Coverage
+coverage/
+
+# Caches
+*.tsbuildinfo
+.tscache/
+
+# Logs and env
+*.log
+.env
+.env.local
+
+# OS
+.DS_Store
+
+# Packaged tarballs
+*.tgz
